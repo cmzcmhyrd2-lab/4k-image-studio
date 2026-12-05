@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>4K 图片工坊 · 在线多尺寸超清生图与编辑</title>
-  <meta name="description" content="在线生成与编辑真 4K 超清图片：支持上传照片自由拖拽裁切缩放与调色转 4K、AI 文生图与图生图、原生 4K 艺术壁纸。" />
+  <title>4K 图片工坊 · 在线多尺寸超清生图</title>
+  <meta name="description" content="在线生成真 4K 超清图片，支持自定义任意尺寸比例、原生 4K 艺术壁纸、AI 文生图与图片转 4K 无损导出。" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="4K生图" />
@@ -76,7 +76,7 @@
     }
 
     .shell {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: calc(env(safe-area-inset-top, 10px) + 12px) 16px calc(env(safe-area-inset-bottom, 16px) + 24px);
       display: flex;
@@ -106,6 +106,7 @@
       color: var(--accent-text);
       font-size: 13px;
       font-weight: 800;
+      letter-spacing: -0.02em;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -141,7 +142,7 @@
     /* Layout Grid */
     .workspace {
       display: grid;
-      grid-template-columns: 392px 1fr;
+      grid-template-columns: 380px 1fr;
       gap: 16px;
       align-items: start;
     }
@@ -196,7 +197,7 @@
       color: var(--text-secondary);
       font-size: 13px;
       font-weight: 600;
-      padding: 8px 4px;
+      padding: 8px 6px;
       border-radius: 9px;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
@@ -226,6 +227,7 @@
       display: flex;
       flex-direction: column;
       gap: 1px;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .size-chip.active {
@@ -294,7 +296,7 @@
 
     .textarea {
       resize: vertical;
-      min-height: 76px;
+      min-height: 78px;
       line-height: 1.5;
     }
 
@@ -308,6 +310,10 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .swap-dim-btn:active {
+      transform: scale(0.94);
     }
 
     /* Pills & Swatches */
@@ -365,6 +371,10 @@
     .swatch-label {
       font-size: 11px;
       color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     .color-row {
@@ -393,12 +403,6 @@
       background: transparent;
       padding: 0;
       cursor: pointer;
-    }
-
-    .slider-2col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
     }
 
     input[type="range"] {
@@ -442,84 +446,9 @@
     }
 
     .btn-sm {
-      padding: 5px 10px;
+      padding: 6px 11px;
       font-size: 12px;
       border-radius: 9px;
-    }
-
-    .btn-ghost-danger {
-      background: transparent;
-      color: var(--danger);
-      padding: 4px 8px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-
-    /* Upload & Reference Preview */
-    .upload-box {
-      border: 1.5px dashed var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      background: var(--bg);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      align-items: center;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .upload-box:hover, .upload-box.dragover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .ref-preview {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-    }
-
-    .ref-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .ref-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .ref-name {
-      font-size: 12px;
-      font-weight: 700;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .ref-sub {
-      font-size: 11px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .notice-box {
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(201, 122, 22, 0.12);
-      color: var(--amber);
-      font-size: 12px;
-      line-height: 1.45;
     }
 
     /* Preview Stage */
@@ -552,7 +481,7 @@
     .stage-box {
       position: relative;
       width: 100%;
-      min-height: 280px;
+      min-height: 260px;
       max-height: 62vh;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -564,7 +493,7 @@
       padding: 12px;
     }
 
-    .stage-box canvas {
+    .stage-box canvas, .stage-box img {
       max-width: 100%;
       max-height: calc(62vh - 24px);
       width: auto;
@@ -572,21 +501,12 @@
       border-radius: 8px;
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
       display: block;
-      touch-action: none;
-    }
-
-    .stage-box canvas.draggable {
-      cursor: grab;
-    }
-
-    .stage-box canvas.draggable:active {
-      cursor: grabbing;
     }
 
     .loading-mask {
       position: absolute;
       inset: 0;
-      background: color-mix(in srgb, var(--surface) 80%, transparent);
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
       backdrop-filter: blur(4px);
       display: none;
       flex-direction: column;
@@ -629,6 +549,23 @@
       }
     }
 
+    .upload-box {
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      background: var(--bg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .upload-box:hover {
+      border-color: var(--accent);
+    }
+
     .helper-note {
       font-size: 12px;
       color: var(--text-secondary);
@@ -640,12 +577,6 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 2px 0;
     }
 
     .toast {
@@ -682,7 +613,7 @@
         <div class="brand-mark">4K</div>
         <div>
           <h1>4K 图片工坊</h1>
-          <p>上传照片拖拽裁切转 4K · AI 文/图生图 · 原生 4K 艺术壁纸</p>
+          <p>自由选择 4K / 2K / 手机壁纸 / 自定义尺寸 · 支持壁纸生成、AI 文生图与图转 4K</p>
         </div>
       </div>
       <button id="themeBtn" class="icon-btn" type="button" aria-label="切换深浅色" title="切换深浅色">
@@ -696,11 +627,11 @@
     <div class="workspace">
       <!-- Left Controls Column -->
       <div class="col">
-        <!-- Mode Switcher (Default: Photo to 4K Editor) -->
+        <!-- Mode Switcher -->
         <div class="card" style="padding: 10px;">
           <div class="tabs" role="tablist">
-            <button class="tab-btn active" data-tab="resize" type="button">图转 4K 编辑</button>
-            <button class="tab-btn" data-tab="ai" type="button">AI 文/图生图</button>
+            <button class="tab-btn active" data-tab="resize" type="button">图转 4K 尺寸</button>
+            <button class="tab-btn" data-tab="ai" type="button">AI 文生图</button>
             <button class="tab-btn" data-tab="art" type="button">4K 艺术壁纸</button>
           </div>
         </div>
@@ -725,172 +656,10 @@
           </div>
         </section>
 
-        <!-- TAB 1 (DEFAULT): Photo to 4K Editor -->
-        <section id="panelResize" class="card stack">
-          <div class="card-title" style="margin-bottom: 0;">
-            <span>上传照片 · 自由编辑转 4K</span>
-            <button id="sendToAiBtn" class="btn btn-secondary btn-sm hidden" type="button">去 AI 重绘 →</button>
-          </div>
-          <input id="photoInput" type="file" accept="image/*" class="hidden" />
-          <div id="photoDrop" class="upload-box">
-            <strong style="font-size: 14px;">+ 点击选择一张照片（或直接拖到这里）</strong>
-            <span id="photoInfo" style="font-size: 12px; color: var(--text-secondary);">支持 JPG / PNG / WebP，选图后可在右侧直接拖拽裁切位置</span>
-          </div>
-
-          <div class="field">
-            <label>画面适配方式</label>
-            <div class="pill-row" id="fitPills">
-              <button class="pill active" data-fit="cover" type="button">铺满裁切</button>
-              <button class="pill" data-fit="blur" type="button">完整保留 + 模糊背景</button>
-              <button class="pill" data-fit="pad" type="button">完整保留 + 纯色留白</button>
-            </div>
-          </div>
-
-          <div id="padColorRow" class="field hidden">
-            <label>留白背景色</label>
-            <label class="color-pick" style="width: fit-content;">
-              <input id="padColor" type="color" value="#14181c" />选择底色
-            </label>
-          </div>
-
-          <div class="field">
-            <label>
-              <span>画面缩放（右侧预览图可直接拖拽移动）</span>
-              <span style="display:flex;align-items:center;gap:6px;">
-                <strong id="zoomVal">100%</strong>
-                <button id="resetCropBtn" class="btn btn-secondary btn-sm" style="padding:2px 7px;font-size:11px;" type="button">居中重置</button>
-              </span>
-            </label>
-            <input id="zoomRange" type="range" min="100" max="250" step="1" value="100" />
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="slider-2col">
-            <div class="field">
-              <label><span>清晰度锐化</span><strong id="sharpVal">标准</strong></label>
-              <input id="sharpRange" type="range" min="0" max="2" step="1" value="1" />
-            </div>
-            <div class="field">
-              <label><span>胶片颗粒</span><strong id="pGrainVal">0%</strong></label>
-              <input id="pGrainRange" type="range" min="0" max="30" step="1" value="0" />
-            </div>
-            <div class="field">
-              <label><span>亮度</span><strong id="brightVal">0</strong></label>
-              <input id="brightRange" type="range" min="-25" max="25" step="1" value="0" />
-            </div>
-            <div class="field">
-              <label><span>对比度</span><strong id="contrastVal">0</strong></label>
-              <input id="contrastRange" type="range" min="-25" max="25" step="1" value="0" />
-            </div>
-            <div class="field" style="grid-column: span 2;">
-              <label><span>饱和度</span><strong id="satVal">0</strong></label>
-              <input id="satRange" type="range" min="-35" max="35" step="1" value="0" />
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="field">
-            <label for="photoTextInput">
-              <span>可选叠加文字（留空不显示）</span>
-              <select id="photoTextPos" class="select" style="width:auto;padding:2px 6px;font-size:11px;">
-                <option value="bottom">底部</option>
-                <option value="center">居中</option>
-                <option value="top">顶部</option>
-              </select>
-            </label>
-            <input id="photoTextInput" class="input" type="text" placeholder="例如：TOKYO 2026 / 留空为纯图" maxlength="40" />
-          </div>
-        </section>
-
-        <!-- TAB 2: AI Text-to-Image & Image-to-Image -->
-        <section id="panelAi" class="card stack hidden">
-          <div class="card-title" style="margin-bottom: 0;">
-            <span>AI 文生图 / 图生图（4K 输出）</span>
-            <button id="aiToEditBtn" class="btn btn-secondary btn-sm hidden" type="button">精修裁切 →</button>
-          </div>
-
-          <!-- Optional Reference Image Upload -->
-          <input id="aiRefInput" type="file" accept="image/*" class="hidden" />
-          <div class="field">
-            <label><span>参考照片（可选 · 上传后切换为图生图）</span></label>
-            <div id="aiRefDrop" class="upload-box" style="padding: 10px;">
-              <strong style="font-size: 13px;">+ 上传参考图（可选，不传则纯文生图）</strong>
-              <span style="font-size: 11px; color: var(--text-secondary);">支持用本地照片 + 文字描述让 AI 重绘/换风格</span>
-            </div>
-            <div id="aiRefPreview" class="ref-preview hidden">
-              <img id="aiRefThumb" class="ref-thumb" alt="参考图预览" />
-              <div class="ref-meta">
-                <div id="aiRefName" class="ref-name">参考图</div>
-                <div id="aiRefDim" class="ref-sub">已加载为 AI 参考图</div>
-              </div>
-              <button id="aiRefClear" class="btn btn-ghost-danger" type="button">移除</button>
-            </div>
-          </div>
-
-          <div id="aiRefStrengthRow" class="field hidden">
-            <label><span>重绘幅度（越小越像原图）</span><strong id="aiStrengthVal">65%</strong></label>
-            <input id="aiStrengthRange" type="range" min="15" max="95" step="5" value="65" />
-          </div>
-
-          <div id="aiRefNotice" class="notice-box hidden">
-            Pollinations 免费源仅支持纯文字生图。要基于参考图重绘，请将下方接口切换为「硅基流动 SiliconFlow」或「OpenAI」，或先移除参考图使用免费文生图。
-          </div>
-
-          <div class="field">
-            <label for="promptInput">画面描述 / 修改要求（支持中英文）</label>
-            <textarea id="promptInput" class="textarea" placeholder="例如：清晨云海之上的雪山日出，金色丁达尔光线；或上传参考图后写：改成新海诚电影动漫风格，4K 超清细节">清晨云海之上的雪山日出，金色丁达尔光线，电影级广角摄影，超高清细节</textarea>
-          </div>
-
-          <div class="pill-row" id="promptIdeas">
-            <button class="pill" data-idea="赛博朋克雨夜东京霓虹街头，倒影清晰，电影质感" type="button">雨夜东京</button>
-            <button class="pill" data-idea="极简苹果发布会风格，磨砂玻璃与翡翠光影抽象雕塑，干净构图" type="button">极简玻璃</button>
-            <button class="pill" data-idea="宫崎骏风格夏日海边电车，蓝天白云，温暖治愈" type="button">夏日海边</button>
-            <button class="pill" data-idea="保持主体构图不变，升级为4K电影级光影质感，细节更清晰锐利" type="button">参考图高清重绘</button>
-          </div>
-
-          <div class="field">
-            <label>画风增强</label>
-            <div class="pill-row" id="aiStylePills">
-              <button class="pill active" data-aistyle="ultra detailed, 8k photorealistic, cinematic lighting, sharp focus" type="button">电影写实</button>
-              <button class="pill" data-aistyle="anime illustration, studio ghibli style, crisp lineart, vibrant lighting" type="button">动漫插画</button>
-              <button class="pill" data-aistyle="3d octane render, minimalist glassmorphism, soft studio lighting" type="button">3D 质感</button>
-              <button class="pill" data-aistyle="" type="button">原词直出</button>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="aiProvider">生图接口</label>
-            <select id="aiProvider" class="select">
-              <option value="pollinations">免费免 Key（Pollinations AI · 仅文生图）</option>
-              <option value="siliconflow">硅基流动 SiliconFlow（国内直连 · 支持文/图生图）</option>
-              <option value="openai">OpenAI / 兼容接口（支持文/图生图）</option>
-            </select>
-          </div>
-
-          <div id="apiKeyBox" class="stack hidden">
-            <div class="field">
-              <label for="apiUrl">API Endpoint</label>
-              <input id="apiUrl" class="input" type="url" value="https://api.siliconflow.cn/v1/images/generations" />
-            </div>
-            <div class="field">
-              <label for="apiModel">模型名称</label>
-              <input id="apiModel" class="input" type="text" value="black-forest-labs/FLUX.1-schnell" />
-            </div>
-            <div class="field">
-              <label for="apiKey">API Key（仅保存在本机浏览器）</label>
-              <input id="apiKey" class="input" type="password" placeholder="sk-..." />
-            </div>
-          </div>
-
-          <button id="aiGenBtn" class="btn btn-primary" type="button">生成 4K AI 图片</button>
-        </section>
-
-        <!-- TAB 3: Native 4K Procedural Art -->
+        <!-- TAB 1: Native 4K Procedural Art -->
         <section id="panelArt" class="card stack hidden">
           <div class="card-title" style="margin-bottom: 0;">
-            <span>原生真 4K 算法壁纸（离线秒出）</span>
+            <span>原生真 4K 算法风格（离线秒出）</span>
             <button id="randomArtBtn" class="btn btn-secondary btn-sm" type="button">随机灵感</button>
           </div>
 
@@ -922,13 +691,104 @@
             <input id="captionInput" class="input" type="text" placeholder="例如：STAY FOCUSED / 2026" maxlength="40" />
           </div>
         </section>
+
+        <!-- TAB 2: AI Text-to-Image -->
+        <section id="panelAi" class="card stack hidden">
+          <div class="card-title" style="margin-bottom: 0;">
+            <span>AI 文生图（自动适配所选 4K 尺寸）</span>
+          </div>
+
+          <div class="field">
+            <label for="promptInput">画面描述（支持中英文）</label>
+            <textarea id="promptInput" class="textarea" placeholder="例如：清晨云海之上的雪山日出，金色丁达尔光线，电影级摄影构图，超高清细节">清晨云海之上的雪山日出，金色丁达尔光线，电影级广角摄影，超高清细节</textarea>
+          </div>
+
+          <div class="pill-row" id="promptIdeas">
+            <button class="pill" data-idea="赛博朋克雨夜东京霓虹街头，倒影清晰，电影质感" type="button">雨夜东京</button>
+            <button class="pill" data-idea="极简苹果发布会风格，磨砂玻璃与翡翠光影抽象雕塑，干净构图" type="button">极简玻璃</button>
+            <button class="pill" data-idea="宫崎骏风格夏日海边电车，蓝天白云，温暖治愈" type="button">夏日海边</button>
+            <button class="pill" data-idea="一只白色小猫坐在编织包里探头张望，柔和自然光，人像微距摄影" type="button">可爱白猫</button>
+          </div>
+
+          <div class="field">
+            <label>画风增强</label>
+            <div class="pill-row" id="aiStylePills">
+              <button class="pill active" data-aistyle="ultra detailed, 8k photorealistic, cinematic lighting, sharp focus" type="button">电影写实</button>
+              <button class="pill" data-aistyle="anime illustration, studio ghibli style, crisp lineart, vibrant lighting" type="button">动漫插画</button>
+              <button class="pill" data-aistyle="3d octane render, minimalist glassmorphism, soft studio lighting" type="button">3D 质感</button>
+              <button class="pill" data-aistyle="" type="button">原词直出</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="aiProvider">生图接口</label>
+            <select id="aiProvider" class="select">
+              <option value="pollinations">免费免 Key（Pollinations AI · 开箱即用）</option>
+              <option value="siliconflow">硅基流动 SiliconFlow（国内直连 Flux，需自带 Key）</option>
+              <option value="openai">OpenAI / 兼容接口（需自带 Key）</option>
+            </select>
+          </div>
+
+          <div id="apiKeyBox" class="stack hidden">
+            <div class="field">
+              <label for="apiUrl">API Endpoint</label>
+              <input id="apiUrl" class="input" type="url" value="https://api.siliconflow.cn/v1/images/generations" />
+            </div>
+            <div class="field">
+              <label for="apiModel">模型名称</label>
+              <input id="apiModel" class="input" type="text" value="black-forest-labs/FLUX.1-schnell" />
+            </div>
+            <div class="field">
+              <label for="apiKey">API Key（仅保存在本机浏览器）</label>
+              <input id="apiKey" class="input" type="password" placeholder="sk-..." />
+            </div>
+          </div>
+
+          <button id="aiGenBtn" class="btn btn-primary" type="button">生成 4K AI 图片</button>
+          <p class="helper-note">
+            提示：免费接口受海外节点波动影响，若国内网络超时，可切换到「硅基流动 SiliconFlow」填入免费注册的 Key，国内秒出图；导出时自动按上面选定的 4K 分辨率微锐化输出。
+          </p>
+        </section>
+
+        <!-- TAB 3: Image to 4K Resize / Crop -->
+        <section id="panelResize" class="card stack">
+          <div class="card-title" style="margin-bottom: 0;">
+            <span>本地照片转 4K 任意尺寸</span>
+          </div>
+          <input id="photoInput" type="file" accept="image/*" class="hidden" />
+          <div id="photoDrop" class="upload-box">
+            <strong style="font-size: 14px;">点击选择一张图片（或拖到这里）</strong>
+            <span id="photoInfo" style="font-size: 12px; color: var(--text-secondary);">100% 本地浏览器处理，支持任意照片无损转 4K 尺寸</span>
+          </div>
+
+          <div class="field">
+            <label>画面适配方式</label>
+            <div class="pill-row" id="fitPills">
+              <button class="pill active" data-fit="cover" type="button">铺满裁切</button>
+              <button class="pill" data-fit="blur" type="button">完整保留 + 模糊背景</button>
+              <button class="pill" data-fit="pad" type="button">完整保留 + 纯色留白</button>
+            </div>
+          </div>
+
+          <div id="padColorRow" class="field hidden">
+            <label>留白背景色</label>
+            <label class="color-pick" style="width: fit-content;">
+              <input id="padColor" type="color" value="#14181c" />选择底色
+            </label>
+          </div>
+
+          <div class="field">
+            <label><span>清晰度锐化增强</span><strong id="sharpVal">标准</strong></label>
+            <input id="sharpRange" type="range" min="0" max="2" step="1" value="1" />
+          </div>
+        </section>
       </div>
 
       <!-- Right Preview & Export Column -->
       <div class="col stage-col">
         <section class="card stage-card">
           <div class="stage-meta">
-            <span id="stageStatus">上传照片即可在此实时拖拽裁切并导出真 4K</span>
+            <span id="stageStatus">实时预览 · 导出时以真 4K 原分辨率渲染</span>
             <span id="ratioText">比例 16:9</span>
           </div>
 
@@ -956,7 +816,7 @@
           </div>
 
           <p id="exportHint" class="helper-note" style="text-align: center;">
-            导出真实分辨率：3840 × 2160 像素（约 8.3 百万像素）
+            支持桌面一键下载与 iPhone 原生分享存相册（真像素尺寸：3840 × 2160）
           </p>
         </section>
       </div>
@@ -993,29 +853,6 @@
       tab: "resize",
       width: 3840,
       height: 2160,
-      // Photo editor state
-      photoImg: null,
-      photoFile: null,
-      photoName: "",
-      fit: "cover",
-      padColor: "#14181c",
-      zoom: 1,
-      panX: 0, // normalized [-1..1]
-      panY: 0,
-      sharp: 1,
-      pGrain: 0,
-      bright: 0,
-      contrast: 0,
-      sat: 0,
-      photoText: "",
-      photoTextPos: "bottom",
-      // AI state
-      aiStyle: "ultra detailed, 8k photorealistic, cinematic lighting, sharp focus",
-      aiImg: null,
-      aiRefFile: null,
-      aiRefUrl: null,
-      aiStrength: 0.65,
-      // Art state
       artStyle: "mesh",
       c1: "#0f2f38",
       c2: "#1b8a7c",
@@ -1023,7 +860,12 @@
       grain: 10,
       caption: "",
       seed: 42,
-      // Export
+      aiStyle: "ultra detailed, 8k photorealistic, cinematic lighting, sharp focus",
+      aiImg: null,
+      photoImg: null,
+      fit: "cover",
+      padColor: "#14181c",
+      sharp: 1,
       format: "image/png",
       quality: 0.94
     };
@@ -1035,7 +877,7 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(t._t);
-      t._t = setTimeout(() => t.classList.remove("show"), 2200);
+      t._t = setTimeout(() => t.classList.remove("show"), 2000);
     }
 
     function setLoading(show, text = "正在生成 4K 图片…") {
@@ -1043,22 +885,29 @@
       $("loadingMask").classList.toggle("show", show);
     }
 
-    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+    function gcd(a, b) {
+      return b ? gcd(b, a % b) : a;
+    }
 
     function getRatioLabel(w, h) {
       const g = gcd(w, h);
       const rw = w / g, rh = h / g;
-      return rw <= 32 && rh <= 32 ? `${rw}:${rh}` : (w / h).toFixed(2) + ":1";
+      if (rw <= 32 && rh <= 32) return `${rw}:${rh}`;
+      return (w / h).toFixed(2) + ":1";
     }
 
     function seededRandom(seed) {
       let s = seed % 2147483647;
       if (s <= 0) s += 2147483646;
-      return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+      return () => {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
     }
 
     function hexToRgb(hex) {
-      const num = parseInt(hex.replace("#", ""), 16);
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
       return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
     }
 
@@ -1072,46 +921,7 @@
       return (r * 0.299 + g * 0.587 + b * 0.114) > 160;
     }
 
-    function applyGrain(ctx, w, h, amount, seed = 99) {
-      if (amount <= 0) return;
-      const rand = seededRandom(seed);
-      const tile = document.createElement("canvas");
-      tile.width = 160;
-      tile.height = 160;
-      const tctx = tile.getContext("2d");
-      const imgData = tctx.createImageData(160, 160);
-      const d = imgData.data;
-      const alpha = Math.round(amount * 2.1);
-      for (let i = 0; i < d.length; i += 4) {
-        const v = Math.floor(rand() * 255);
-        d[i] = d[i + 1] = d[i + 2] = v;
-        d[i + 3] = alpha;
-      }
-      tctx.putImageData(imgData, 0, 0);
-      ctx.save();
-      ctx.globalCompositeOperation = "overlay";
-      ctx.fillStyle = ctx.createPattern(tile, "repeat");
-      ctx.fillRect(0, 0, w, h);
-      ctx.restore();
-    }
-
-    function drawCaption(ctx, w, h, text, pos = "center", lightBg = false) {
-      const clean = text.trim();
-      if (!clean) return;
-      const minSide = Math.min(w, h);
-      const fontSize = Math.round(minSide * (clean.length > 16 ? 0.05 : 0.072));
-      ctx.save();
-      ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillStyle = lightBg ? "rgba(18,24,26,0.88)" : "rgba(255,255,255,0.95)";
-      ctx.shadowColor = lightBg ? "rgba(255,255,255,0.2)" : "rgba(0,0,0,0.45)";
-      ctx.shadowBlur = fontSize * 0.32;
-      const y = pos === "top" ? h * 0.13 : pos === "bottom" ? h * 0.87 : h * 0.5;
-      ctx.fillText(clean, w / 2, y, w * 0.88);
-      ctx.restore();
-    }
-
+    // Draw procedural 4K artwork onto any target canvas (preview or full 4K)
     function drawArt(canvas, w, h) {
       canvas.width = w;
       canvas.height = h;
@@ -1119,6 +929,7 @@
       const rand = seededRandom(state.seed);
       const minSide = Math.min(w, h);
 
+      // Base linear gradient
       const bgGrad = ctx.createLinearGradient(0, 0, w, h);
       bgGrad.addColorStop(0, state.c1);
       bgGrad.addColorStop(1, state.c2);
@@ -1126,6 +937,7 @@
       ctx.fillRect(0, 0, w, h);
 
       if (state.artStyle === "mesh") {
+        // Layered soft organic mesh orbs
         const colors = [state.c2, state.c3, state.c1, state.c3, state.c2];
         for (let i = 0; i < 6; i++) {
           const cx = w * (0.1 + rand() * 0.8);
@@ -1140,21 +952,26 @@
           ctx.fillRect(0, 0, w, h);
         }
       } else if (state.artStyle === "aurora") {
+        // Luminous flowing silk bands
         ctx.fillStyle = state.c1;
         ctx.fillRect(0, 0, w, h);
         for (let layer = 0; layer < 5; layer++) {
+          ctx.save();
           const baseY = h * (0.22 + layer * 0.14);
           const amp = h * (0.08 + rand() * 0.08);
           const freq = 1.4 + rand() * 1.6;
           const phase = rand() * Math.PI * 2;
+
           ctx.beginPath();
           ctx.moveTo(0, h);
           for (let x = 0; x <= w; x += Math.max(8, Math.floor(w / 120))) {
             const nx = x / w;
-            ctx.lineTo(x, baseY + Math.sin(nx * Math.PI * freq + phase) * amp + Math.cos(nx * Math.PI * (freq * 0.5) - phase) * (amp * 0.5));
+            const y = baseY + Math.sin(nx * Math.PI * freq + phase) * amp + Math.cos(nx * Math.PI * (freq * 0.5) - phase) * (amp * 0.5);
+            ctx.lineTo(x, y);
           }
           ctx.lineTo(w, h);
           ctx.closePath();
+
           const g = ctx.createLinearGradient(0, baseY - amp, 0, h);
           const col = layer % 2 === 0 ? state.c2 : state.c3;
           g.addColorStop(0, rgba(col, 0.65));
@@ -1162,20 +979,32 @@
           g.addColorStop(1, rgba(state.c1, 0.05));
           ctx.fillStyle = g;
           ctx.fill();
+          ctx.restore();
         }
       } else if (state.artStyle === "bauhaus") {
+        // Crisp geometric Swiss composition
         ctx.fillStyle = state.c1;
         ctx.fillRect(0, 0, w, h);
-        for (let i = 0; i < 7; i++) {
+
+        // Large quarter / half geometric forms
+        const shapes = 7;
+        for (let i = 0; i < shapes; i++) {
           const col = i % 2 === 0 ? state.c2 : state.c3;
-          ctx.fillStyle = rgba(col, 0.25 + rand() * 0.65);
-          if (i % 3 === 0) {
+          const alpha = 0.25 + rand() * 0.65;
+          ctx.fillStyle = rgba(col, alpha);
+          const type = i % 3;
+          if (type === 0) {
+            const r = minSide * (0.14 + rand() * 0.32);
             ctx.beginPath();
-            ctx.arc(w * (0.1 + rand() * 0.8), h * (0.1 + rand() * 0.8), minSide * (0.14 + rand() * 0.32), 0, Math.PI * 2);
+            ctx.arc(w * (0.1 + rand() * 0.8), h * (0.1 + rand() * 0.8), r, 0, Math.PI * 2);
             ctx.fill();
-          } else if (i % 3 === 1) {
+          } else if (type === 1) {
+            const rw = w * (0.15 + rand() * 0.35);
+            const rh = h * (0.15 + rand() * 0.35);
+            const rx = w * rand() * 0.7;
+            const ry = h * rand() * 0.7;
             ctx.beginPath();
-            ctx.roundRect(w * rand() * 0.7, h * rand() * 0.7, w * (0.15 + rand() * 0.35), h * (0.15 + rand() * 0.35), minSide * 0.04);
+            ctx.roundRect(rx, ry, rw, rh, minSide * 0.04);
             ctx.fill();
           } else {
             ctx.save();
@@ -1188,20 +1017,26 @@
           }
         }
       } else if (state.artStyle === "cosmos") {
+        // Deep horizon glow + calibrated starfield
         const g = ctx.createRadialGradient(w * 0.5, h * 0.75, minSide * 0.05, w * 0.5, h * 0.6, Math.max(w, h) * 0.85);
         g.addColorStop(0, state.c3);
         g.addColorStop(0.35, state.c2);
         g.addColorStop(1, state.c1);
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
+
         const starCount = Math.min(450, Math.floor((w * h) / 14000) + 120);
         for (let i = 0; i < starCount; i++) {
+          const sx = rand() * w;
+          const sy = rand() * h * 0.85;
+          const sr = (0.5 + rand() * 1.8) * (minSide / 1080);
           ctx.fillStyle = `rgba(255,255,255,${0.25 + rand() * 0.7})`;
           ctx.beginPath();
-          ctx.arc(rand() * w, rand() * h * 0.85, Math.max(0.6, (0.5 + rand() * 1.8) * (minSide / 1080)), 0, Math.PI * 2);
+          ctx.arc(sx, sy, Math.max(0.6, sr), 0, Math.PI * 2);
           ctx.fill();
         }
       } else if (state.artStyle === "minimal") {
+        // Soft subtle vignette
         const g = ctx.createRadialGradient(w * 0.5, h * 0.45, minSide * 0.08, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
         g.addColorStop(0, rgba(state.c2, 0.22));
         g.addColorStop(1, rgba(state.c1, 0));
@@ -1209,12 +1044,47 @@
         ctx.fillRect(0, 0, w, h);
       }
 
-      applyGrain(ctx, w, h, state.grain, state.seed + 7);
-      drawCaption(ctx, w, h, state.caption, "center", isLightColor(state.c1) && state.artStyle === "minimal");
+      // Film grain via fast tile pattern (works smoothly even at full 4K 3840x2160!)
+      if (state.grain > 0) {
+        const tile = document.createElement("canvas");
+        tile.width = 160;
+        tile.height = 160;
+        const tctx = tile.getContext("2d");
+        const imgData = tctx.createImageData(160, 160);
+        const d = imgData.data;
+        const alpha = Math.round(state.grain * 2.1);
+        for (let i = 0; i < d.length; i += 4) {
+          const v = Math.floor(rand() * 255);
+          d[i] = d[i + 1] = d[i + 2] = v;
+          d[i + 3] = alpha;
+        }
+        tctx.putImageData(imgData, 0, 0);
+        ctx.save();
+        ctx.globalCompositeOperation = "overlay";
+        ctx.fillStyle = ctx.createPattern(tile, "repeat");
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+      }
+
+      // Optional crisp centered typography
+      const text = state.caption.trim();
+      if (text) {
+        ctx.save();
+        const fontSize = Math.round(minSide * (text.length > 16 ? 0.055 : 0.082));
+        ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const lightBg = isLightColor(state.c1) && state.artStyle === "minimal";
+        ctx.fillStyle = lightBg ? "rgba(18,24,26,0.88)" : "rgba(255,255,255,0.94)";
+        ctx.shadowColor = lightBg ? "rgba(255,255,255,0.2)" : "rgba(0,0,0,0.22)";
+        ctx.shadowBlur = fontSize * 0.25;
+        ctx.fillText(text, w / 2, h / 2, w * 0.86);
+        ctx.restore();
+      }
     }
 
-    // Draw uploaded or AI image with pan/zoom/tone/sharpen/grain/text
-    function drawEditedPhoto(canvas, img, w, h, opts) {
+    // Draw an existing image (AI result or uploaded photo) cleanly onto target 4K canvas
+    function drawImageFitted(canvas, img, w, h, fitMode = "cover", sharpenLevel = 1) {
       canvas.width = w;
       canvas.height = h;
       const ctx = canvas.getContext("2d");
@@ -1226,197 +1096,82 @@
       const ir = iw / ih;
       const tr = w / h;
 
-      const filterParts = [];
-      if (opts.bright) filterParts.push(`brightness(${100 + opts.bright}%)`);
-      if (opts.contrast) filterParts.push(`contrast(${100 + opts.contrast}%)`);
-      if (opts.sat) filterParts.push(`saturate(${100 + opts.sat}%)`);
-      const toneFilter = filterParts.length ? filterParts.join(" ") : "none";
-
-      if (opts.fit === "cover") {
-        // Base cover scale * user zoom
-        const baseScale = Math.max(w / iw, h / ih);
-        const sc = baseScale * opts.zoom;
-        const dw = iw * sc;
-        const dh = ih * sc;
-        const maxOffsetX = Math.max(0, (dw - w) / 2);
-        const maxOffsetY = Math.max(0, (dh - h) / 2);
-        const dx = (w - dw) / 2 + opts.panX * maxOffsetX;
-        const dy = (h - dh) / 2 + opts.panY * maxOffsetY;
-
-        ctx.save();
-        ctx.filter = toneFilter;
-        ctx.drawImage(img, dx, dy, dw, dh);
-        ctx.restore();
+      if (fitMode === "cover") {
+        let sx = 0, sy = 0, sw = iw, sh = ih;
+        if (ir > tr) {
+          sw = ih * tr;
+          sx = (iw - sw) / 2;
+        } else {
+          sh = iw / tr;
+          sy = (ih - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
       } else {
-        if (opts.fit === "blur") {
+        if (fitMode === "blur") {
           ctx.save();
-          const blurPx = Math.max(18, Math.round(Math.min(w, h) * 0.03));
-          ctx.filter = `blur(${blurPx}px) brightness(0.82)`;
-          const bScale = Math.max(w / iw, h / ih);
-          const bdw = iw * bScale, bdh = ih * bScale;
-          ctx.drawImage(img, (w - bdw) / 2 - 30, (h - bdh) / 2 - 30, bdw + 60, bdh + 60);
+          ctx.filter = `blur(${Math.max(18, Math.round(Math.min(w, h) * 0.03))}px) brightness(0.82)`;
+          let bsx = 0, bsy = 0, bsw = iw, bsh = ih;
+          if (ir > tr) { bsw = ih * tr; bsx = (iw - bsw) / 2; }
+          else { bsh = iw / tr; bsy = (ih - bsh) / 2; }
+          ctx.drawImage(img, bsx, bsy, bsw, bsh, -40, -40, w + 80, h + 80);
           ctx.restore();
         } else {
-          ctx.fillStyle = opts.padColor || "#14181c";
+          ctx.fillStyle = state.padColor;
           ctx.fillRect(0, 0, w, h);
         }
 
-        const baseScale = Math.min(w / iw, h / ih);
-        const sc = baseScale * opts.zoom;
-        const dw = iw * sc;
-        const dh = ih * sc;
-        const maxOffsetX = Math.max(w * 0.35, Math.abs(dw - w) / 2);
-        const maxOffsetY = Math.max(h * 0.35, Math.abs(dh - h) / 2);
-        const dx = (w - dw) / 2 + opts.panX * maxOffsetX;
-        const dy = (h - dh) / 2 + opts.panY * maxOffsetY;
-
-        ctx.save();
-        ctx.filter = toneFilter;
-        ctx.drawImage(img, dx, dy, dw, dh);
-        ctx.restore();
+        let dw = w, dh = h;
+        if (ir > tr) dh = w / ir;
+        else dw = h * ir;
+        const dx = (w - dw) / 2;
+        const dy = (h - dh) / 2;
+        ctx.drawImage(img, 0, 0, iw, ih, dx, dy, dw, dh);
       }
 
-      if (opts.sharp > 0) {
+      // Optional subtle contrast/clarity boost for upscaled 4K output
+      if (sharpenLevel > 0) {
         ctx.save();
         ctx.globalCompositeOperation = "soft-light";
-        ctx.globalAlpha = opts.sharp === 2 ? 0.16 : 0.08;
+        ctx.globalAlpha = sharpenLevel === 2 ? 0.16 : 0.08;
         ctx.drawImage(canvas, 0, 0);
         ctx.restore();
       }
-
-      if (opts.grain > 0) applyGrain(ctx, w, h, opts.grain, 123);
-      if (opts.text) drawCaption(ctx, w, h, opts.text, opts.textPos || "bottom", false);
-    }
-
-    function drawPlaceholderStage(canvas, w, h, line1, line2) {
-      drawArt(canvas, w, h);
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "rgba(12, 18, 22, 0.42)";
-      ctx.fillRect(0, 0, w, h);
-      const ms = Math.min(w, h);
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillStyle = "#ffffff";
-      ctx.font = `700 ${Math.round(ms * 0.052)}px -apple-system, PingFang SC, sans-serif`;
-      ctx.fillText(line1, w / 2, h / 2 - ms * 0.04, w * 0.86);
-      ctx.fillStyle = "rgba(255,255,255,0.82)";
-      ctx.font = `500 ${Math.round(ms * 0.032)}px -apple-system, PingFang SC, sans-serif`;
-      ctx.fillText(line2, w / 2, h / 2 + ms * 0.04, w * 0.86);
     }
 
     function renderPreview() {
       const w = state.width;
       const h = state.height;
-      const scale = Math.min(1, 960 / Math.max(w, h));
+      const maxPreview = 960;
+      const scale = Math.min(1, maxPreview / Math.max(w, h));
       const pw = Math.max(120, Math.round(w * scale));
       const ph = Math.max(120, Math.round(h * scale));
       const canvas = $("previewCanvas");
-      canvas.classList.toggle("draggable", state.tab === "resize" && Boolean(state.photoImg));
 
-      if (state.tab === "resize") {
-        if (state.photoImg) {
-          drawEditedPhoto(canvas, state.photoImg, pw, ph, {
-            fit: state.fit, padColor: state.padColor, zoom: state.zoom,
-            panX: state.panX, panY: state.panY, sharp: state.sharp,
-            grain: state.pGrain, bright: state.bright, contrast: state.contrast,
-            sat: state.sat, text: state.photoText, textPos: state.photoTextPos
-          });
-          $("stageStatus").textContent = `已适配为 ${w} × ${h} · 在此图上拖拽可微调裁切位置`;
-        } else {
-          drawPlaceholderStage(canvas, pw, ph, "请先在左侧选择或拖入一张照片", "支持拖拽裁切位置、缩放、调色、加文字并导出真 4K");
-          $("stageStatus").textContent = "等待上传照片（点左侧「+ 点击选择一张照片」）";
-        }
-      } else if (state.tab === "ai") {
-        if (state.aiImg) {
-          drawEditedPhoto(canvas, state.aiImg, pw, ph, {
-            fit: "cover", zoom: 1, panX: 0, panY: 0, sharp: 1, grain: 0, bright: 0, contrast: 0, sat: 0, text: ""
-          });
-          $("stageStatus").textContent = `AI 图像已就绪 · 导出尺寸 ${w} × ${h}`;
-        } else {
-          drawPlaceholderStage(canvas, pw, ph, state.aiRefUrl ? "已选参考图 · 输入修改描述后点「生成」" : "输入画面描述词，点击「生成 4K AI 图片」", "支持免费文生图，或上传参考图 + API Key 图生图");
-          $("stageStatus").textContent = state.aiRefUrl ? "图生图就绪 · 点左下角「生成 4K AI 图片」" : "输入描述词并点「生成 4K AI 图片」";
-        }
-      } else {
+      if (state.tab === "art") {
         drawArt(canvas, pw, ph);
         $("stageStatus").textContent = "原生算法预览 · 导出时以完整 4K 像素渲染";
+      } else if (state.tab === "ai") {
+        if (state.aiImg) {
+          drawImageFitted(canvas, state.aiImg, pw, ph, "cover", 1);
+          $("stageStatus").textContent = `AI 图像已就绪 · 导出尺寸 ${w} × ${h}`;
+        } else {
+          drawArt(canvas, pw, ph);
+          $("stageStatus").textContent = "输入描述词并点击「生成 4K AI 图片」";
+        }
+      } else if (state.tab === "resize") {
+        if (state.photoImg) {
+          drawImageFitted(canvas, state.photoImg, pw, ph, state.fit, state.sharp);
+          $("stageStatus").textContent = `已适配为 ${w} × ${h} · 点击下载导出`;
+        } else {
+          drawArt(canvas, pw, ph);
+          $("stageStatus").textContent = "请先在左侧选择一张本地图片";
+        }
       }
 
       const mp = ((w * h) / 1000000).toFixed(1);
       $("mpBadge").textContent = `${w} × ${h} · ${mp}MP`;
       $("ratioText").textContent = `比例 ${getRatioLabel(w, h)}`;
       $("exportHint").textContent = `导出真实分辨率：${w} × ${h} 像素（约 ${mp} 百万像素）`;
-    }
-
-    // Drag-to-pan on preview canvas in resize mode
-    let dragState = null;
-    const pCanvas = $("previewCanvas");
-    pCanvas.addEventListener("pointerdown", (e) => {
-      if (state.tab !== "resize" || !state.photoImg) return;
-      pCanvas.setPointerCapture(e.pointerId);
-      dragState = { x: e.clientX, y: e.clientY, startPanX: state.panX, startPanY: state.panY };
-    });
-    pCanvas.addEventListener("pointermove", (e) => {
-      if (!dragState) return;
-      const rect = pCanvas.getBoundingClientRect();
-      const dx = (e.clientX - dragState.x) / Math.max(80, rect.width * 0.45);
-      const dy = (e.clientY - dragState.y) / Math.max(80, rect.height * 0.45);
-      state.panX = Math.max(-1, Math.min(1, dragState.startPanX + dx));
-      state.panY = Math.max(-1, Math.min(1, dragState.startPanY + dy));
-      renderPreview();
-    });
-    const endDrag = () => { dragState = null; };
-    pCanvas.addEventListener("pointerup", endDrag);
-    pCanvas.addEventListener("pointercancel", endDrag);
-
-    function fileToDataURL(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function updateAiRefNotice() {
-      const needKey = Boolean(state.aiRefFile) && $("aiProvider").value === "pollinations";
-      $("aiRefNotice").classList.toggle("hidden", !needKey);
-    }
-
-    function setAiRefFile(file) {
-      if (!file || !file.type.startsWith("image/")) return;
-      if (state.aiRefUrl) URL.revokeObjectURL(state.aiRefUrl);
-      state.aiRefFile = file;
-      state.aiRefUrl = URL.createObjectURL(file);
-      $("aiRefThumb").src = state.aiRefUrl;
-      $("aiRefName").textContent = file.name || "参考图";
-      $("aiRefDrop").classList.add("hidden");
-      $("aiRefPreview").classList.remove("hidden");
-      $("aiRefStrengthRow").classList.remove("hidden");
-      updateAiRefNotice();
-      renderPreview();
-    }
-
-    function clearAiRef() {
-      if (state.aiRefUrl) URL.revokeObjectURL(state.aiRefUrl);
-      state.aiRefFile = null;
-      state.aiRefUrl = null;
-      $("aiRefInput").value = "";
-      $("aiRefDrop").classList.remove("hidden");
-      $("aiRefPreview").classList.add("hidden");
-      $("aiRefStrengthRow").classList.add("hidden");
-      updateAiRefNotice();
-      renderPreview();
-    }
-
-    function loadCrossOriginImg(url, timeoutMs = 35000) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        const t = setTimeout(() => reject(new Error("请求超时")), timeoutMs);
-        img.onload = () => { clearTimeout(t); resolve(img); };
-        img.onerror = () => { clearTimeout(t); reject(new Error("图片加载失败或跨域受限")); };
-        img.src = url;
-      });
     }
 
     async function generateAIImage() {
@@ -1427,16 +1182,11 @@
       }
       const fullPrompt = state.aiStyle ? `${promptRaw}, ${state.aiStyle}` : promptRaw;
       const provider = $("aiProvider").value;
-
-      if (state.aiRefFile && provider === "pollinations") {
-        showToast("免费源仅支持纯文生图，请切换接口或移除参考图");
-        return;
-      }
-
       const btn = $("aiGenBtn");
       btn.disabled = true;
-      setLoading(true, state.aiRefFile ? "正在基于参考图进行 AI 重绘…" : "正在调用 AI 生成图像（约 5–15 秒）…");
+      setLoading(true, "正在调用 AI 生成图像（约 5–15 秒）…");
 
+      // Compute balanced generation size keeping exact aspect ratio (max 1440px for fast API gen, then crisp 4K export)
       const ratio = state.width / state.height;
       let gw = 1280, gh = 720;
       if (ratio >= 1) {
@@ -1452,8 +1202,8 @@
         if (provider === "pollinations") {
           const seed = Math.floor(Math.random() * 999999);
           imgUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=${gw}&height=${gh}&seed=${seed}&nologo=true&enhance=true`;
-          state.aiImg = await loadCrossOriginImg(imgUrl, 35000);
-          $("aiToEditBtn").classList.remove("hidden");
+          const img = await loadCrossOriginImg(imgUrl, 35000);
+          state.aiImg = img;
           renderPreview();
           showToast("AI 图像生成成功，可点下载导出 4K");
         } else {
@@ -1466,72 +1216,69 @@
           }
           saveApiPrefs();
 
-          let res;
-          if (provider === "openai" && state.aiRefFile) {
-            // OpenAI Image-to-Image via /v1/images/edits
-            const editEndpoint = endpoint.replace(/\/images\/generations\/?$/, "/images/edits");
-            const fd = new FormData();
-            fd.append("model", model);
-            fd.append("prompt", fullPrompt);
-            fd.append("image", state.aiRefFile, state.aiRefFile.name || "ref.png");
-            fd.append("size", ratio > 1.2 ? "1536x1024" : ratio < 0.8 ? "1024x1536" : "1024x1024");
-            res = await fetch(editEndpoint, {
-              method: "POST",
-              headers: { "Authorization": `Bearer ${key}` },
-              body: fd
-            });
-          } else {
-            const body = provider === "siliconflow"
-              ? { model, prompt: fullPrompt, image_size: `${gw}x${gh}` }
-              : { model, prompt: fullPrompt, n: 1, size: ratio > 1.2 ? "1536x1024" : ratio < 0.8 ? "1024x1536" : "1024x1024" };
+          const body = provider === "siliconflow"
+            ? { model, prompt: fullPrompt, image_size: `${gw}x${gh}` }
+            : { model, prompt: fullPrompt, n: 1, size: ratio > 1.2 ? "1536x1024" : ratio < 0.8 ? "1024x1536" : "1024x1024" };
 
-            if (provider === "siliconflow" && state.aiRefFile) {
-              body.image = await fileToDataURL(state.aiRefFile);
-              body.strength = state.aiStrength;
-            }
-            res = await fetch(endpoint, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${key}`
-              },
-              body: JSON.stringify(body)
-            });
-          }
-
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${key}`
+            },
+            body: JSON.stringify(body)
+          });
           if (!res.ok) {
             const errTxt = await res.text().catch(() => "");
-            throw new Error(`接口返回 ${res.status} ${errTxt.slice(0, 90)}`);
+            throw new Error(`接口返回 ${res.status} ${errTxt.slice(0, 80)}`);
           }
           const data = await res.json();
           const item = (data.images && data.images[0]) || (data.data && data.data[0]);
-          if (item && item.b64_json) imgUrl = "data:image/png;base64," + item.b64_json;
-          else if (item && item.url) imgUrl = item.url;
-          else throw new Error("未返回有效图片数据");
-
-          state.aiImg = await loadCrossOriginImg(imgUrl, 30000);
-          $("aiToEditBtn").classList.remove("hidden");
+          if (item && item.b64_json) {
+            imgUrl = "data:image/png;base64," + item.b64_json;
+          } else if (item && item.url) {
+            imgUrl = item.url;
+          } else {
+            throw new Error("未返回有效图片数据");
+          }
+          const img = await loadCrossOriginImg(imgUrl, 30000);
+          state.aiImg = img;
           renderPreview();
-          showToast("AI 图像生成成功，可下载 4K 或点「精修裁切」");
+          showToast("AI 图像生成成功，可点下载导出 4K");
         }
       } catch (err) {
-        showToast("生成失败：" + (err.message || "网络超时，请重试"));
+        showToast("生成失败：" + (err.message || "网络超时，请重试或更换接口"));
       } finally {
         btn.disabled = false;
         setLoading(false);
       }
     }
 
+    function loadCrossOriginImg(url, timeoutMs = 30000) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        const t = setTimeout(() => reject(new Error("请求超时")), timeoutMs);
+        img.onload = () => { clearTimeout(t); resolve(img); };
+        img.onerror = () => { clearTimeout(t); reject(new Error("图片加载失败或跨域受限")); };
+        img.src = url;
+      });
+    }
+
     async function export4K() {
       const btn = $("exportBtn");
       btn.disabled = true;
       setLoading(true, `正在渲染 ${state.width} × ${state.height} 超清原图…`);
+
+      // Yield a frame so spinner paints smoothly
       await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 20)));
 
       try {
         const outCanvas = document.createElement("canvas");
         let w = state.width;
         let h = state.height;
+
+        // Guard extreme dimensions on iOS Safari (~16.7MP limit on older iOS)
         const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent);
         const maxPx = isIOS ? 16500000 : 64000000;
         let clamped = false;
@@ -1542,27 +1289,20 @@
           clamped = true;
         }
 
-        if (state.tab === "resize") {
-          if (!state.photoImg) {
-            showToast("请先上传一张照片");
-            return;
-          }
-          drawEditedPhoto(outCanvas, state.photoImg, w, h, {
-            fit: state.fit, padColor: state.padColor, zoom: state.zoom,
-            panX: state.panX, panY: state.panY, sharp: state.sharp,
-            grain: state.pGrain, bright: state.bright, contrast: state.contrast,
-            sat: state.sat, text: state.photoText, textPos: state.photoTextPos
-          });
+        if (state.tab === "art") {
+          drawArt(outCanvas, w, h);
         } else if (state.tab === "ai") {
           if (!state.aiImg) {
             showToast("请先点击「生成 4K AI 图片」");
             return;
           }
-          drawEditedPhoto(outCanvas, state.aiImg, w, h, {
-            fit: "cover", zoom: 1, panX: 0, panY: 0, sharp: 1, grain: 0, bright: 0, contrast: 0, sat: 0, text: ""
-          });
+          drawImageFitted(outCanvas, state.aiImg, w, h, "cover", 1);
         } else {
-          drawArt(outCanvas, w, h);
+          if (!state.photoImg) {
+            showToast("请先选择一张本地图片");
+            return;
+          }
+          drawImageFitted(outCanvas, state.photoImg, w, h, state.fit, state.sharp);
         }
 
         const ext = state.format === "image/jpeg" ? "jpg" : state.format === "image/webp" ? "webp" : "png";
@@ -1600,15 +1340,6 @@
         btn.disabled = false;
         setLoading(false);
       }
-    }
-
-    function switchTab(tab) {
-      state.tab = tab;
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-      $("panelResize").classList.toggle("hidden", tab !== "resize");
-      $("panelAi").classList.toggle("hidden", tab !== "ai");
-      $("panelArt").classList.toggle("hidden", tab !== "art");
-      renderPreview();
     }
 
     function buildSizeGrid() {
@@ -1650,79 +1381,143 @@
         if (d.model) $("apiModel").value = d.model;
         if (d.key) $("apiKey").value = d.key;
         $("apiKeyBox").classList.toggle("hidden", $("aiProvider").value === "pollinations");
-        updateAiRefNotice();
       } catch (_) {}
     }
 
+    // Event wiring
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.tab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        $("panelArt").classList.toggle("hidden", state.tab !== "art");
+        $("panelAi").classList.toggle("hidden", state.tab !== "ai");
+        $("panelResize").classList.toggle("hidden", state.tab !== "resize");
+        renderPreview();
+      });
+    });
+
+    $("sizeGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-sidx]");
+      if (!btn) return;
+      const p = SIZE_PRESETS[Number(btn.dataset.sidx)];
+      state.width = p.w;
+      state.height = p.h;
+      $("widthInput").value = p.w;
+      $("heightInput").value = p.h;
+      buildSizeGrid();
+      renderPreview();
+    });
+
+    function onCustomDim() {
+      const w = Math.max(256, Math.min(7680, parseInt($("widthInput").value, 10) || 3840));
+      const h = Math.max(256, Math.min(7680, parseInt($("heightInput").value, 10) || 2160));
+      state.width = w;
+      state.height = h;
+      buildSizeGrid();
+      renderPreview();
+    }
+    $("widthInput").addEventListener("change", onCustomDim);
+    $("heightInput").addEventListener("change", onCustomDim);
+    $("swapDimBtn").addEventListener("click", () => {
+      [state.width, state.height] = [state.height, state.width];
+      $("widthInput").value = state.width;
+      $("heightInput").value = state.height;
+      buildSizeGrid();
+      renderPreview();
+    });
+
+    $("artStylePills").addEventListener("click", (e) => {
+      const p = e.target.closest("[data-style]");
+      if (!p) return;
+      state.artStyle = p.dataset.style;
+      document.querySelectorAll("#artStylePills .pill").forEach((x) => x.classList.toggle("active", x === p));
+      renderPreview();
+    });
+
+    $("paletteGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-pidx]");
+      if (!btn) return;
+      const p = PALETTES[Number(btn.dataset.pidx)];
+      state.c1 = p.c1; state.c2 = p.c2; state.c3 = p.c3;
+      $("c1").value = p.c1; $("c2").value = p.c2; $("c3").value = p.c3;
+      document.querySelectorAll(".swatch-btn").forEach((x) => x.classList.toggle("active", x === btn));
+      renderPreview();
+    });
+
+    ["c1", "c2", "c3"].forEach((id) => {
+      $(id).addEventListener("input", (e) => {
+        state[id] = e.target.value;
+        document.querySelectorAll(".swatch-btn").forEach((x) => x.classList.remove("active"));
+        renderPreview();
+      });
+    });
+
+    $("randomArtBtn").addEventListener("click", () => {
+      state.seed = Math.floor(Math.random() * 100000);
+      const p = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+      state.c1 = p.c1; state.c2 = p.c2; state.c3 = p.c3;
+      $("c1").value = p.c1; $("c2").value = p.c2; $("c3").value = p.c3;
+      renderPreview();
+    });
+
+    $("grainRange").addEventListener("input", (e) => {
+      state.grain = Number(e.target.value);
+      $("grainVal").textContent = state.grain + "%";
+      renderPreview();
+    });
+
+    $("captionInput").addEventListener("input", (e) => {
+      state.caption = e.target.value;
+      renderPreview();
+    });
+
+    $("promptIdeas").addEventListener("click", (e) => {
+      const p = e.target.closest("[data-idea]");
+      if (p) $("promptInput").value = p.dataset.idea;
+    });
+
+    $("aiStylePills").addEventListener("click", (e) => {
+      const p = e.target.closest("[data-aistyle]");
+      if (!p) return;
+      state.aiStyle = p.dataset.aistyle;
+      document.querySelectorAll("#aiStylePills .pill").forEach((x) => x.classList.toggle("active", x === p));
+    });
+
+    $("aiProvider").addEventListener("change", (e) => {
+      const v = e.target.value;
+      $("apiKeyBox").classList.toggle("hidden", v === "pollinations");
+      if (v === "siliconflow") {
+        $("apiUrl").value = "https://api.siliconflow.cn/v1/images/generations";
+        $("apiModel").value = "black-forest-labs/FLUX.1-schnell";
+      } else if (v === "openai") {
+        $("apiUrl").value = "https://api.openai.com/v1/images/generations";
+        $("apiModel").value = "gpt-image-1";
+      }
+      saveApiPrefs();
+    });
+
+    $("aiGenBtn").addEventListener("click", generateAIImage);
+
+    // Tab 3 photo upload
     function loadUserPhoto(file) {
       if (!file || !file.type.startsWith("image/")) return;
       const url = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => {
         state.photoImg = img;
-        state.photoFile = file;
-        state.photoName = file.name || "已选照片";
-        state.zoom = 1; state.panX = 0; state.panY = 0;
-        $("zoomRange").value = 100; $("zoomVal").textContent = "100%";
-        $("photoInfo").textContent = `已加载：${state.photoName} (${img.naturalWidth} × ${img.naturalHeight})`;
-        $("sendToAiBtn").classList.remove("hidden");
+        $("photoInfo").textContent = `已加载：${file.name} (${img.naturalWidth} × ${img.naturalHeight})`;
         renderPreview();
-        showToast("已载入照片，可拖拽裁切位置并导出 4K");
+        showToast("已导入图片，可选择目标 4K 尺寸导出");
       };
       img.src = url;
     }
 
-    // Event wiring
-    document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
-
-    $("sizeGrid").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-sidx]");
-      if (!btn) return;
-      const p = SIZE_PRESETS[Number(btn.dataset.sidx)];
-      state.width = p.w; state.height = p.h;
-      $("widthInput").value = p.w; $("heightInput").value = p.h;
-      buildSizeGrid(); renderPreview();
-    });
-
-    function onCustomDim() {
-      state.width = Math.max(256, Math.min(7680, parseInt($("widthInput").value, 10) || 3840));
-      state.height = Math.max(256, Math.min(7680, parseInt($("heightInput").value, 10) || 2160));
-      buildSizeGrid(); renderPreview();
-    }
-    $("widthInput").addEventListener("change", onCustomDim);
-    $("heightInput").addEventListener("change", onCustomDim);
-    $("swapDimBtn").addEventListener("click", () => {
-      [state.width, state.height] = [state.height, state.width];
-      $("widthInput").value = state.width; $("heightInput").value = state.height;
-      buildSizeGrid(); renderPreview();
-    });
-
-    // Photo editor events
     $("photoDrop").addEventListener("click", () => $("photoInput").click());
     $("photoInput").addEventListener("change", (e) => loadUserPhoto(e.target.files[0]));
-    $("photoDrop").addEventListener("dragover", (e) => { e.preventDefault(); $("photoDrop").classList.add("dragover"); });
-    $("photoDrop").addEventListener("dragleave", () => $("photoDrop").classList.remove("dragover"));
+    $("photoDrop").addEventListener("dragover", (e) => e.preventDefault());
     $("photoDrop").addEventListener("drop", (e) => {
-      e.preventDefault(); $("photoDrop").classList.remove("dragover");
+      e.preventDefault();
       loadUserPhoto(e.dataTransfer.files[0]);
-    });
-
-    $("sendToAiBtn").addEventListener("click", () => {
-      if (!state.photoFile) return;
-      setAiRefFile(state.photoFile);
-      switchTab("ai");
-      showToast("已将当前照片设为 AI 参考图");
-    });
-
-    $("aiToEditBtn").addEventListener("click", () => {
-      if (!state.aiImg) return;
-      state.photoImg = state.aiImg;
-      state.photoName = "AI 生成图像";
-      state.zoom = 1; state.panX = 0; state.panY = 0;
-      $("zoomRange").value = 100; $("zoomVal").textContent = "100%";
-      $("photoInfo").textContent = `已加载：AI 生成图像 (${state.aiImg.naturalWidth} × ${state.aiImg.naturalHeight})`;
-      switchTab("resize");
-      showToast("已载入编辑器，可拖拽裁切/调色/加文字");
     });
 
     $("fitPills").addEventListener("click", (e) => {
@@ -1733,95 +1528,32 @@
       $("padColorRow").classList.toggle("hidden", state.fit !== "pad");
       renderPreview();
     });
-    $("padColor").addEventListener("input", (e) => { state.padColor = e.target.value; renderPreview(); });
-    $("zoomRange").addEventListener("input", (e) => { state.zoom = Number(e.target.value) / 100; $("zoomVal").textContent = e.target.value + "%"; renderPreview(); });
-    $("resetCropBtn").addEventListener("click", () => {
-      state.zoom = 1; state.panX = 0; state.panY = 0;
-      $("zoomRange").value = 100; $("zoomVal").textContent = "100%";
-      renderPreview();
-    });
-    $("sharpRange").addEventListener("input", (e) => { state.sharp = Number(e.target.value); $("sharpVal").textContent = ["关闭", "标准", "清晰锐化"][state.sharp]; renderPreview(); });
-    $("pGrainRange").addEventListener("input", (e) => { state.pGrain = Number(e.target.value); $("pGrainVal").textContent = state.pGrain + "%"; renderPreview(); });
-    $("brightRange").addEventListener("input", (e) => { state.bright = Number(e.target.value); $("brightVal").textContent = (state.bright > 0 ? "+" : "") + state.bright; renderPreview(); });
-    $("contrastRange").addEventListener("input", (e) => { state.contrast = Number(e.target.value); $("contrastVal").textContent = (state.contrast > 0 ? "+" : "") + state.contrast; renderPreview(); });
-    $("satRange").addEventListener("input", (e) => { state.sat = Number(e.target.value); $("satVal").textContent = (state.sat > 0 ? "+" : "") + state.sat; renderPreview(); });
-    $("photoTextInput").addEventListener("input", (e) => { state.photoText = e.target.value; renderPreview(); });
-    $("photoTextPos").addEventListener("change", (e) => { state.photoTextPos = e.target.value; renderPreview(); });
 
-    // AI events
-    $("aiRefDrop").addEventListener("click", () => $("aiRefInput").click());
-    $("aiRefInput").addEventListener("change", (e) => setAiRefFile(e.target.files[0]));
-    $("aiRefDrop").addEventListener("dragover", (e) => { e.preventDefault(); $("aiRefDrop").classList.add("dragover"); });
-    $("aiRefDrop").addEventListener("dragleave", () => $("aiRefDrop").classList.remove("dragover"));
-    $("aiRefDrop").addEventListener("drop", (e) => { e.preventDefault(); $("aiRefDrop").classList.remove("dragover"); setAiRefFile(e.dataTransfer.files[0]); });
-    $("aiRefClear").addEventListener("click", clearAiRef);
-    $("aiStrengthRange").addEventListener("input", (e) => { state.aiStrength = Number(e.target.value) / 100; $("aiStrengthVal").textContent = e.target.value + "%"; });
+    $("padColor").addEventListener("input", (e) => {
+      state.padColor = e.target.value;
+      renderPreview();
+    });
 
-    $("promptIdeas").addEventListener("click", (e) => {
-      const p = e.target.closest("[data-idea]");
-      if (p) $("promptInput").value = p.dataset.idea;
+    $("sharpRange").addEventListener("input", (e) => {
+      state.sharp = Number(e.target.value);
+      $("sharpVal").textContent = ["关闭", "标准", "清晰锐化"][state.sharp];
+      renderPreview();
     });
-    $("aiStylePills").addEventListener("click", (e) => {
-      const p = e.target.closest("[data-aistyle]");
-      if (!p) return;
-      state.aiStyle = p.dataset.aistyle;
-      document.querySelectorAll("#aiStylePills .pill").forEach((x) => x.classList.toggle("active", x === p));
-    });
-    $("aiProvider").addEventListener("change", (e) => {
-      const v = e.target.value;
-      $("apiKeyBox").classList.toggle("hidden", v === "pollinations");
-      if (v === "siliconflow") {
-        $("apiUrl").value = "https://api.siliconflow.cn/v1/images/generations";
-        $("apiModel").value = state.aiRefFile ? "Qwen/Qwen-Image-Edit" : "black-forest-labs/FLUX.1-schnell";
-      } else if (v === "openai") {
-        $("apiUrl").value = "https://api.openai.com/v1/images/generations";
-        $("apiModel").value = "gpt-image-1";
-      }
-      updateAiRefNotice();
-      saveApiPrefs();
-    });
-    $("aiGenBtn").addEventListener("click", generateAIImage);
 
-    // Art events
-    $("artStylePills").addEventListener("click", (e) => {
-      const p = e.target.closest("[data-style]");
-      if (!p) return;
-      state.artStyle = p.dataset.style;
-      document.querySelectorAll("#artStylePills .pill").forEach((x) => x.classList.toggle("active", x === p));
-      renderPreview();
-    });
-    $("paletteGrid").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-pidx]");
-      if (!btn) return;
-      const p = PALETTES[Number(btn.dataset.pidx)];
-      state.c1 = p.c1; state.c2 = p.c2; state.c3 = p.c3;
-      $("c1").value = p.c1; $("c2").value = p.c2; $("c3").value = p.c3;
-      document.querySelectorAll(".swatch-btn").forEach((x) => x.classList.toggle("active", x === btn));
-      renderPreview();
-    });
-    ["c1", "c2", "c3"].forEach((id) => $(id).addEventListener("input", (e) => {
-      state[id] = e.target.value;
-      document.querySelectorAll(".swatch-btn").forEach((x) => x.classList.remove("active"));
-      renderPreview();
-    }));
-    $("randomArtBtn").addEventListener("click", () => {
-      state.seed = Math.floor(Math.random() * 100000);
-      const p = PALETTES[Math.floor(Math.random() * PALETTES.length)];
-      state.c1 = p.c1; state.c2 = p.c2; state.c3 = p.c3;
-      $("c1").value = p.c1; $("c2").value = p.c2; $("c3").value = p.c3;
-      renderPreview();
-    });
-    $("grainRange").addEventListener("input", (e) => { state.grain = Number(e.target.value); $("grainVal").textContent = state.grain + "%"; renderPreview(); });
-    $("captionInput").addEventListener("input", (e) => { state.caption = e.target.value; renderPreview(); });
-
-    // Export & theme
+    // Export format controls
     $("formatSelect").addEventListener("change", (e) => {
       state.format = e.target.value;
       $("qualityWrap").classList.toggle("hidden", state.format === "image/png");
     });
-    $("qualityRange").addEventListener("input", (e) => { state.quality = Number(e.target.value) / 100; $("qualityVal").textContent = e.target.value + "%"; });
+
+    $("qualityRange").addEventListener("input", (e) => {
+      state.quality = Number(e.target.value) / 100;
+      $("qualityVal").textContent = e.target.value + "%";
+    });
+
     $("exportBtn").addEventListener("click", export4K);
 
+    // Theme toggle
     $("themeBtn").addEventListener("click", () => {
       const root = document.documentElement;
       const isDark = root.getAttribute("data-theme") === "dark" ||
@@ -1833,6 +1565,7 @@
     const savedTheme = localStorage.getItem("studio4k_theme");
     if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
 
+    // Service Worker
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
     }
