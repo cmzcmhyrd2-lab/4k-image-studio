@@ -1,0 +1,23 @@
+{
+  "name": "4K 图片工坊",
+  "short_name": "4K生图",
+  "description": "在线生成 4K 超清图片，自由选择 4K/2K/手机壁纸/自定义尺寸，支持原生 4K 艺术壁纸、AI 文生图与图片转 4K 导出",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f4f0",
+  "theme_color": "#127369",
+  "icons": [
+    {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
