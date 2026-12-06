@@ -151,9 +151,6 @@
       .workspace {
         grid-template-columns: 1fr;
       }
-      .stage-col {
-        order: -1;
-      }
     }
 
     .col {
@@ -636,59 +633,36 @@
           </div>
         </div>
 
-        <!-- Unified 4K Size Selector -->
-        <section class="card">
-          <div class="card-title">
-            <span>图片尺寸（自由选择）</span>
-            <span id="mpBadge" class="badge">3840 × 2160 · 8.3MP</span>
-          </div>
-          <div id="sizeGrid" class="size-grid"></div>
-          <div class="custom-dim-row">
-            <div class="field">
-              <label for="widthInput">宽度 (px)</label>
-              <input id="widthInput" class="input" type="number" min="256" max="7680" step="10" value="3840" />
-            </div>
-            <button id="swapDimBtn" class="swap-dim-btn" type="button" title="横竖屏互换">⇄</button>
-            <div class="field">
-              <label for="heightInput">高度 (px)</label>
-              <input id="heightInput" class="input" type="number" min="256" max="7680" step="10" value="2160" />
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 1: Native 4K Procedural Art -->
-        <section id="panelArt" class="card stack hidden">
+        <!-- TAB 1: Image to 4K Resize / Crop -->
+        <section id="panelResize" class="card stack">
           <div class="card-title" style="margin-bottom: 0;">
-            <span>原生真 4K 算法风格（离线秒出）</span>
-            <button id="randomArtBtn" class="btn btn-secondary btn-sm" type="button">随机灵感</button>
+            <span>本地照片转 4K 任意尺寸</span>
           </div>
-
-          <div id="artStylePills" class="pill-row">
-            <button class="pill active" data-style="mesh" type="button">弥散流光</button>
-            <button class="pill" data-style="aurora" type="button">极光丝绸</button>
-            <button class="pill" data-style="bauhaus" type="button">极简几何</button>
-            <button class="pill" data-style="cosmos" type="button">星光微粒</button>
-            <button class="pill" data-style="minimal" type="button">纯色文字</button>
+          <input id="photoInput" type="file" accept="image/*" class="hidden" />
+          <div id="photoDrop" class="upload-box">
+            <strong style="font-size: 14px;">点击选择一张图片（或拖到这里）</strong>
+            <span id="photoInfo" style="font-size: 12px; color: var(--text-secondary);">100% 本地浏览器处理，支持任意照片无损转 4K 尺寸</span>
           </div>
 
           <div class="field">
-            <label>精选配色</label>
-            <div id="paletteGrid" class="palette-grid"></div>
-            <div class="color-row">
-              <label class="color-pick"><input id="c1" type="color" value="#0f2f38" />背景</label>
-              <label class="color-pick"><input id="c2" type="color" value="#1b8a7c" />主色</label>
-              <label class="color-pick"><input id="c3" type="color" value="#f0b65a" />光晕</label>
+            <label>画面适配方式</label>
+            <div class="pill-row" id="fitPills">
+              <button class="pill active" data-fit="cover" type="button">铺满裁切</button>
+              <button class="pill" data-fit="blur" type="button">完整保留 + 模糊背景</button>
+              <button class="pill" data-fit="pad" type="button">完整保留 + 纯色留白</button>
             </div>
           </div>
 
-          <div class="field">
-            <label><span>胶片微颗粒质感</span><strong id="grainVal">10%</strong></label>
-            <input id="grainRange" type="range" min="0" max="35" step="1" value="10" />
+          <div id="padColorRow" class="field hidden">
+            <label>留白背景色</label>
+            <label class="color-pick" style="width: fit-content;">
+              <input id="padColor" type="color" value="#14181c" />选择底色
+            </label>
           </div>
 
           <div class="field">
-            <label for="captionInput">可选居中文字（留空则纯壁纸）</label>
-            <input id="captionInput" class="input" type="text" placeholder="例如：STAY FOCUSED / 2026" maxlength="40" />
+            <label><span>清晰度锐化增强</span><strong id="sharpVal">标准</strong></label>
+            <input id="sharpRange" type="range" min="0" max="2" step="1" value="1" />
           </div>
         </section>
 
@@ -750,36 +724,59 @@
           </p>
         </section>
 
-        <!-- TAB 3: Image to 4K Resize / Crop -->
-        <section id="panelResize" class="card stack">
+        <!-- TAB 3: Native 4K Procedural Art -->
+        <section id="panelArt" class="card stack hidden">
           <div class="card-title" style="margin-bottom: 0;">
-            <span>本地照片转 4K 任意尺寸</span>
+            <span>原生真 4K 算法风格（离线秒出）</span>
+            <button id="randomArtBtn" class="btn btn-secondary btn-sm" type="button">随机灵感</button>
           </div>
-          <input id="photoInput" type="file" accept="image/*" class="hidden" />
-          <div id="photoDrop" class="upload-box">
-            <strong style="font-size: 14px;">点击选择一张图片（或拖到这里）</strong>
-            <span id="photoInfo" style="font-size: 12px; color: var(--text-secondary);">100% 本地浏览器处理，支持任意照片无损转 4K 尺寸</span>
+
+          <div id="artStylePills" class="pill-row">
+            <button class="pill active" data-style="mesh" type="button">弥散流光</button>
+            <button class="pill" data-style="aurora" type="button">极光丝绸</button>
+            <button class="pill" data-style="bauhaus" type="button">极简几何</button>
+            <button class="pill" data-style="cosmos" type="button">星光微粒</button>
+            <button class="pill" data-style="minimal" type="button">纯色文字</button>
           </div>
 
           <div class="field">
-            <label>画面适配方式</label>
-            <div class="pill-row" id="fitPills">
-              <button class="pill active" data-fit="cover" type="button">铺满裁切</button>
-              <button class="pill" data-fit="blur" type="button">完整保留 + 模糊背景</button>
-              <button class="pill" data-fit="pad" type="button">完整保留 + 纯色留白</button>
+            <label>精选配色</label>
+            <div id="paletteGrid" class="palette-grid"></div>
+            <div class="color-row">
+              <label class="color-pick"><input id="c1" type="color" value="#0f2f38" />背景</label>
+              <label class="color-pick"><input id="c2" type="color" value="#1b8a7c" />主色</label>
+              <label class="color-pick"><input id="c3" type="color" value="#f0b65a" />光晕</label>
             </div>
           </div>
 
-          <div id="padColorRow" class="field hidden">
-            <label>留白背景色</label>
-            <label class="color-pick" style="width: fit-content;">
-              <input id="padColor" type="color" value="#14181c" />选择底色
-            </label>
+          <div class="field">
+            <label><span>胶片微颗粒质感</span><strong id="grainVal">10%</strong></label>
+            <input id="grainRange" type="range" min="0" max="35" step="1" value="10" />
           </div>
 
           <div class="field">
-            <label><span>清晰度锐化增强</span><strong id="sharpVal">标准</strong></label>
-            <input id="sharpRange" type="range" min="0" max="2" step="1" value="1" />
+            <label for="captionInput">可选居中文字（留空则纯壁纸）</label>
+            <input id="captionInput" class="input" type="text" placeholder="例如：STAY FOCUSED / 2026" maxlength="40" />
+          </div>
+        </section>
+
+        <!-- Unified 4K Size Selector -->
+        <section class="card">
+          <div class="card-title">
+            <span>图片尺寸（自由选择）</span>
+            <span id="mpBadge" class="badge">3840 × 2160 · 8.3MP</span>
+          </div>
+          <div id="sizeGrid" class="size-grid"></div>
+          <div class="custom-dim-row">
+            <div class="field">
+              <label for="widthInput">宽度 (px)</label>
+              <input id="widthInput" class="input" type="number" min="256" max="7680" step="10" value="3840" />
+            </div>
+            <button id="swapDimBtn" class="swap-dim-btn" type="button" title="横竖屏互换">⇄</button>
+            <div class="field">
+              <label for="heightInput">高度 (px)</label>
+              <input id="heightInput" class="input" type="number" min="256" max="7680" step="10" value="2160" />
+            </div>
           </div>
         </section>
       </div>
