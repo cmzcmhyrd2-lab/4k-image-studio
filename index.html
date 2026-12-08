@@ -647,7 +647,8 @@
           <div class="field">
             <label>画面适配方式</label>
             <div class="pill-row" id="fitPills">
-              <button class="pill active" data-fit="cover" type="button">铺满裁切</button>
+              <button class="pill active" data-fit="scale" type="button">等比缩放（不裁剪）</button>
+              <button class="pill" data-fit="cover" type="button">铺满裁切</button>
               <button class="pill" data-fit="blur" type="button">完整保留 + 模糊背景</button>
               <button class="pill" data-fit="pad" type="button">完整保留 + 纯色留白</button>
             </div>
@@ -860,7 +861,7 @@
       aiStyle: "ultra detailed, 8k photorealistic, cinematic lighting, sharp focus",
       aiImg: null,
       photoImg: null,
-      fit: "cover",
+      fit: "scale",
       padColor: "#14181c",
       sharp: 1,
       format: "image/png",
@@ -1081,6 +1082,23 @@
     }
 
     // Draw an existing image (AI result or uploaded photo) cleanly onto target 4K canvas
+    // Real export size: in "等比缩放" mode the chosen size is a max box —
+    // the whole photo is scaled (up or down) to fit inside it, keeping its own ratio.
+    function getOutputSize() {
+      const W = state.width;
+      const H = state.height;
+      if (state.tab === "resize" && state.fit === "scale" && state.photoImg) {
+        const iw = state.photoImg.naturalWidth || state.photoImg.width;
+        const ih = state.photoImg.naturalHeight || state.photoImg.height;
+        const s = Math.min(W / iw, H / ih);
+        return {
+          w: Math.max(1, Math.min(W, Math.round(iw * s))),
+          h: Math.max(1, Math.min(H, Math.round(ih * s))),
+        };
+      }
+      return { w: W, h: H };
+    }
+
     function drawImageFitted(canvas, img, w, h, fitMode = "cover", sharpenLevel = 1) {
       canvas.width = w;
       canvas.height = h;
@@ -1093,7 +1111,10 @@
       const ir = iw / ih;
       const tr = w / h;
 
-      if (fitMode === "cover") {
+      if (fitMode === "scale") {
+        // Whole image, no crop, no border
+        ctx.drawImage(img, 0, 0, iw, ih, 0, 0, w, h);
+      } else if (fitMode === "cover") {
         let sx = 0, sy = 0, sw = iw, sh = ih;
         if (ir > tr) {
           sw = ih * tr;
@@ -1136,13 +1157,13 @@
     }
 
     function renderPreview() {
-      const w = state.width;
-      const h = state.height;
+      const { w, h } = getOutputSize();
       const maxPreview = 960;
       const scale = Math.min(1, maxPreview / Math.max(w, h));
-      const pw = Math.max(120, Math.round(w * scale));
-      const ph = Math.max(120, Math.round(h * scale));
+      const pw = Math.max(1, Math.round(w * scale));
+      const ph = Math.max(1, Math.round(h * scale));
       const canvas = $("previewCanvas");
+      let btnText = "下载 4K 图片";
 
       if (state.tab === "art") {
         drawArt(canvas, pw, ph);
@@ -1158,13 +1179,17 @@
       } else if (state.tab === "resize") {
         if (state.photoImg) {
           drawImageFitted(canvas, state.photoImg, pw, ph, state.fit, state.sharp);
-          $("stageStatus").textContent = `已适配为 ${w} × ${h} · 点击下载导出`;
+          const iw = state.photoImg.naturalWidth || state.photoImg.width;
+          const ih = state.photoImg.naturalHeight || state.photoImg.height;
+          $("stageStatus").textContent = `原图 ${iw} × ${ih} → 导出 ${w} × ${h}`;
+          btnText = `下载 ${w} × ${h} 图片`;
         } else {
           drawArt(canvas, pw, ph);
           $("stageStatus").textContent = "请先在左侧选择一张本地图片";
         }
       }
 
+      $("exportBtn").textContent = btnText;
       const mp = ((w * h) / 1000000).toFixed(1);
       $("mpBadge").textContent = `${w} × ${h} · ${mp}MP`;
       $("ratioText").textContent = `比例 ${getRatioLabel(w, h)}`;
@@ -1265,15 +1290,16 @@
     async function export4K() {
       const btn = $("exportBtn");
       btn.disabled = true;
-      setLoading(true, `正在渲染 ${state.width} × ${state.height} 超清原图…`);
+      const out = getOutputSize();
+      setLoading(true, `正在渲染 ${out.w} × ${out.h} 超清原图…`);
 
       // Yield a frame so spinner paints smoothly
       await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 20)));
 
       try {
         const outCanvas = document.createElement("canvas");
-        let w = state.width;
-        let h = state.height;
+        let w = out.w;
+        let h = out.h;
 
         // Guard extreme dimensions on iOS Safari (~16.7MP limit on older iOS)
         const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent);
